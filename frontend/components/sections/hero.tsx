@@ -7,7 +7,7 @@ const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function Hero() {
   return (
-    <section className="border-b border-line">
+    <section className="border-b border-line" data-track-area="Hero">
       <div className="container-page flex flex-col items-center py-20 text-center md:py-32">
         <p className="enter label flex items-center gap-4" style={stagger(0)}>
           <span className="hidden h-px w-12 bg-gold/60 sm:block" aria-hidden="true" />

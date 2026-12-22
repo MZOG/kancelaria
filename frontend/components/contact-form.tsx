@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
+import { trackEvent } from "@/components/analytics";
 import { sendContactMessage, type ContactField, type ContactState } from "@/lib/contact-action";
 
 const initialState: ContactState = { status: "idle" };
@@ -68,7 +69,10 @@ export function ContactForm() {
 
   // After a send, move focus to the result so keyboard and screen reader users hear it.
   useEffect(() => {
-    if (state.status === "success") statusRef.current?.focus();
+    if (state.status === "success") {
+      statusRef.current?.focus();
+      trackEvent("Formularz wysłany", { strona: window.location.pathname });
+    }
     if (state.status === "error") {
       const firstInvalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
       (firstInvalid ?? statusRef.current)?.focus();

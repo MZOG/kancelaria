@@ -122,6 +122,7 @@ export default function PrivacyPage() {
               <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają mi prowadzić działalność:</p>
               <ul>
                 <li>dostawca hostingu serwisu: Vercel Inc. (USA),</li>
+                <li>dostawca narzędzia do statystyk odwiedzin: Umami Software, Inc. (Umami Cloud),</li>
                 <li>
                   dostawca usługi wysyłki wiadomości z formularza kontaktowego: Plus Five Five, Inc.
                   (usługa Resend, USA),
@@ -144,13 +145,20 @@ export default function PrivacyPage() {
 
             <Section title="6. Pliki cookies i narzędzia analityczne">
               <p>
-                Serwis nie używa plików cookies do celów analitycznych ani marketingowych i nie
-                korzysta z narzędzi śledzących. Czcionki są wczytywane z tego samego serwera co
-                strona, bez łączenia się z serwerami zewnętrznymi.
+                Serwis nie używa plików cookies. Do statystyk odwiedzin korzystam z narzędzia
+                Umami (usługa Umami Cloud), które nie zapisuje cookies na Państwa urządzeniu i nie
+                rozpoznaje tej samej osoby między różnymi stronami internetowymi.
               </p>
               <p>
-                Jeśli w przyszłości dodam narzędzia analityczne, zaktualizuję tę politykę i
-                poproszę o zgodę tam, gdzie jest ona wymagana.
+                Umami zbiera zanonimizowane informacje: odwiedzone podstrony, kliknięte linki,
+                stronę, z której nastąpiło wejście, typ urządzenia i przeglądarki oraz przybliżoną
+                lokalizację (kraj, region). Nie zapisuje pełnego adresu IP. Dane służą mi wyłącznie
+                do ulepszania serwisu, co jest moim prawnie uzasadnionym interesem (art. 6 ust. 1
+                lit. f RODO).
+              </p>
+              <p>
+                Czcionki są wczytywane z tego samego serwera co strona, bez łączenia się z
+                serwerami zewnętrznymi.
               </p>
             </Section>
 

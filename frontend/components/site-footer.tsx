@@ -5,7 +5,7 @@ import { siteName } from "@/lib/site";
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <nav aria-label="Strony w miastach" className="container-page border-b border-line py-14">
+      <nav aria-label="Strony w miastach" data-track-area="Stopka – miasta" className="container-page border-b border-line py-14">
         <div className="grid gap-10 sm:grid-cols-3">
           {professions.map((profession) => (
             <div key={profession.slug}>

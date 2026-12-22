@@ -15,7 +15,7 @@ export function Cta({
   withForm?: boolean;
 }) {
   return (
-    <section className="bg-surface">
+    <section className="bg-surface" data-track-area="Sekcja kontaktowa">
       <div className="container-page">
       <Reveal className="mx-auto flex max-w-3xl flex-col items-center py-20 text-center md:py-28">
         <Title className="font-serif text-4xl leading-tight md:text-6xl">
