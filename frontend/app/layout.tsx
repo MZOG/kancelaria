@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
+import { MotionProvider } from "@/components/motion-provider";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
+// latin-ext carries the Polish letters (ą, ę, ł, ś, ż…).
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -70,8 +81,28 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${inter.variable} h-full antialiased`}>
-      <body>{children}</body>
+    <html lang="pl" className={`${inter.variable} ${playfair.variable} h-full antialiased`}>
+      <head>
+        {/* Without JavaScript, scroll-reveal content must still be visible. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#tresc"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-background"
+        >
+          Przejdź do treści
+        </a>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="tresc" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
+      </body>
     </html>
   );
 }

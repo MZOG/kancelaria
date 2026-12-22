@@ -1,14 +1,24 @@
+import { PageTransition } from "@/components/page-transition";
+import { Audience } from "@/components/sections/audience";
+import { Cta } from "@/components/sections/cta";
+import { Ethics } from "@/components/sections/ethics";
+import { Faq } from "@/components/sections/faq";
+import { Hero } from "@/components/sections/hero";
+import { Offer } from "@/components/sections/offer";
+import { Problem } from "@/components/sections/problem";
+import { Process } from "@/components/sections/process";
+
 export default function Home() {
   return (
-    <main className="min-h-full flex max-w-md mx-auto text-center flex-col justify-center items-center mt-10">
-      <p className="font-medium mb-5">
-        Zajmuję się stronami internetowymi dla kancelarii prawnych, prawników
-        oraz radców prawnych.
-      </p>
-      <p className="text-sm">Zadzwoń:</p>
-      <a href="tel:+48739907919" className="text-blue-500 hover:underline">
-        +48 739 907 919
-      </a>
-    </main>
+    <PageTransition>
+      <Hero />
+      <Problem />
+      <Offer />
+      <Audience />
+      <Ethics />
+      <Process />
+      <Faq />
+      <Cta />
+    </PageTransition>
   );
 }

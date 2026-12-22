@@ -1,25 +1,234 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark navy base, from the layout mockup. */
+  --background: #12161c;
+  --surface: #161b22;
+  --foreground: #f1ede6;
+  /* 7.4:1 on the background (WCAG AA). */
+  --muted: #a3a8b0;
+  --gold: #c8a96a;
+  --line: rgb(241 237 230 / 0.1);
+  /* Light section (ethics). */
+  --paper: #ece7df;
+  --ink: #161b23;
+  --ink-muted: #4b515c;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Small tracked label in gold (eyebrow, "Etap 1"). */
+@utility label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---------- Links and buttons ---------- */
+
+.nav-link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition:
+    text-decoration-color 200ms,
+    color 200ms;
+}
+.nav-link:hover {
+  text-decoration-color: currentColor;
+}
+.nav-link[aria-current="page"] {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+
+.mobile-link[aria-current="page"] {
+  color: var(--gold);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+}
+.button-gold {
+  background: var(--gold);
+  color: var(--background);
+}
+.button-gold:hover {
+  background: #d6bb83;
+}
+.button-outline {
+  border-color: rgb(241 237 230 / 0.25);
+}
+.button-outline:hover {
+  border-color: var(--foreground);
+}
+.button-outline-gold {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.button-outline-gold:hover,
+.button-outline-gold[aria-current="page"] {
+  background: var(--gold);
+  color: var(--background);
+}
+
+.text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- FAQ (native details) ---------- */
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-icon {
+  transition: rotate 250ms var(--ease-out);
+}
+.faq details[open] .faq-icon {
+  rotate: 45deg;
+}
+
+/* ---------- Above-the-fold entrance (CSS, works before JS) ---------- */
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.enter {
+  animation: enter-up 800ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* ---------- Page transitions (React <ViewTransition>) ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+::view-transition-old(.page-fade) {
+  animation: 160ms ease-in both vt-fade-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 420ms var(--ease-out) 120ms both vt-fade-in;
+}
+
+/* Header stays put during page transitions. */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
