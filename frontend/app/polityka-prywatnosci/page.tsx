@@ -122,6 +122,10 @@ export default function PrivacyPage() {
               <p>Dane mogą otrzymać wyłącznie podmioty, które pomagają mi prowadzić działalność:</p>
               <ul>
                 <li>dostawca hostingu serwisu: Vercel Inc. (USA),</li>
+                <li>
+                  dostawca usługi wysyłki wiadomości z formularza kontaktowego: Plus Five Five, Inc.
+                  (usługa Resend, USA),
+                </li>
                 <li>dostawca poczty elektronicznej,</li>
                 <li>biuro rachunkowe, jeśli zawrzemy umowę.</li>
               </ul>
@@ -130,8 +134,8 @@ export default function PrivacyPage() {
                 sprzedaję danych i nie udostępniam ich w celach marketingowych.
               </p>
               <p>
-                Ponieważ Vercel Inc. ma siedzibę w Stanach Zjednoczonych, dane techniczne mogą być
-                przekazywane poza Europejski Obszar Gospodarczy. Odbywa się to na podstawie decyzji
+                Ponieważ Vercel Inc. i Plus Five Five, Inc. mają siedzibę w Stanach Zjednoczonych,
+                dane techniczne oraz treść wiadomości z formularza mogą być przekazywane poza Europejski Obszar Gospodarczy. Odbywa się to na podstawie decyzji
                 Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony (EU-US Data Privacy
                 Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję
                 Europejską. Kopię zabezpieczeń można otrzymać, pisząc na adres <Email />.

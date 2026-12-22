@@ -18,7 +18,7 @@ export default function Home() {
       <Ethics />
       <Process />
       <Faq />
-      <Cta />
+      <Cta withForm />
     </PageTransition>
   );
 }

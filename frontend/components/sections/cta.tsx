@@ -1,14 +1,18 @@
 import Link from "next/link";
+import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { contact } from "@/lib/site";
 
 export function Cta({
   titleAs: Title = "h2",
   callNow = false,
+  withForm = false,
 }: {
   titleAs?: "h1" | "h2";
   /** On the contact page the button calls instead of linking to itself. */
   callNow?: boolean;
+  /** Show the contact form instead of the button. */
+  withForm?: boolean;
 }) {
   return (
     <section className="bg-surface">
@@ -22,7 +26,11 @@ export function Cta({
           swojej praktyce, a przygotuję wycenę dopasowaną do Państwa potrzeb. Rozmowa jest bezpłatna
           i do niczego nie zobowiązuje.
         </p>
-        {callNow ? (
+        {withForm ? (
+          <div id="formularz" className="mt-12 w-full scroll-mt-24">
+            <ContactForm />
+          </div>
+        ) : callNow ? (
           <a href={contact.phoneHref} className="button button-gold mt-10">
             Zadzwoń: {contact.phone}
           </a>
@@ -31,8 +39,8 @@ export function Cta({
             Umówmy bezpłatną rozmowę
           </Link>
         )}
-        <p className="mt-6 text-sm text-muted">
-          E-mail:{" "}
+        <p className={`${withForm ? "mt-10" : "mt-6"} text-sm text-muted`}>
+          {withForm && "Wolą Państwo inaczej? "}E-mail:{" "}
           <a href={contact.emailHref} className="text-link hover:text-foreground">
             {contact.email}
           </a>{" "}

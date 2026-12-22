@@ -121,6 +121,10 @@ p {
     border-color 200ms,
     color 200ms;
 }
+.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
 .button-gold {
   background: var(--gold);
   color: var(--background);
@@ -148,6 +152,32 @@ p {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+
+/* ---------- Form fields ---------- */
+
+.field {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid rgb(241 237 230 / 0.2);
+  background: var(--background);
+  color: var(--foreground);
+  /* 16px keeps iOS Safari from zooming in on focus. */
+  font-size: 1rem;
+  transition: border-color 200ms;
+}
+.field:hover {
+  border-color: rgb(241 237 230 / 0.4);
+}
+.field:focus {
+  border-color: var(--gold);
+}
+.field[aria-invalid="true"] {
+  border-color: #e08a7a;
+}
+.field-error {
+  color: #e8a294;
 }
 
 /* ---------- FAQ (native details) ---------- */

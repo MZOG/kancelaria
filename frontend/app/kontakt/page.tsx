@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <PageTransition>
-      <Cta titleAs="h1" callNow />
+      <Cta titleAs="h1" withForm />
     </PageTransition>
   );
 }
