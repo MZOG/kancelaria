@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { contact, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext carries the Polish letters (ą, ę, ł, ś, ż…).
@@ -20,13 +21,13 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kancelariaweb.pl"),
+  metadataBase: new URL(siteUrl),
   title: {
     template: "%s | Kancelaria Web",
     default: "Kancelaria Web - strony internetowe dla kancelarii prawnych",
   },
   description:
-    "Projektuję nowoczesne strony internetowe dla kancelarii, adwokatów i radców prawnych. Szybkie, zgodne z zasadami etyki zawodowej i zaoptymalizowane pod SEO lokalne. Zamów bezpłatną wycenę.",
+    "Projektuję strony internetowe dla kancelarii, adwokatów i radców prawnych: szybkie, zgodne z zasadami etyki zawodowej i przygotowane pod lokalne SEO.",
   keywords: [
     "strony internetowe dla kancelarii",
     "strony internetowe dla adwokatów",
@@ -56,26 +57,35 @@ export const metadata: Metadata = {
     title: "Strony internetowe dla kancelarii prawnych",
     description:
       "Profesjonalna strona, która buduje zaufanie i jest zgodna z zasadami etyki zawodowej. Zamów bezpłatną wycenę.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Kancelaria Web - strony internetowe dla kancelarii prawnych, adwokatów i radców prawnych",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Strony internetowe dla kancelarii prawnych",
     description:
       "Profesjonalna strona, która buduje zaufanie i jest zgodna z zasadami etyki zawodowej. Zamów bezpłatną wycenę.",
-    images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
-    nocache: true,
+  },
+};
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${siteUrl}/#organizacja`,
+  name: siteName,
+  url: siteUrl,
+  email: contact.email,
+  telephone: contact.phone,
+  description: "Projektowanie stron internetowych dla adwokatów, radców prawnych i kancelarii.",
+  areaServed: { "@type": "Country", name: "Polska" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "ul. Ułańska 66",
+    postalCode: "43-143",
+    addressLocality: "Lędziny",
+    addressCountry: "PL",
   },
 };
 
@@ -95,6 +105,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Przejdź do treści
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+        />
         <MotionProvider>
           <SiteHeader />
           <main id="tresc" className="flex-1">
